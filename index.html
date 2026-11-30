@@ -31,7 +31,7 @@ h1,h2,h3,h4{font-family:var(--head);color:var(--harbor);line-height:1.2;margin:0
 /* Header */
 header.site{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
 .bar{display:flex;align-items:center;gap:28px;min-height:84px}
-.logo img{height:58px;width:auto;display:block}
+.logo img{height:72px;width:auto;display:block;margin:-6px 0}
 nav.main{margin-left:auto}
 nav.main ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 nav.main a{display:block;padding:10px 14px;font-family:var(--head);font-weight:600;font-size:16px;color:var(--ink);text-decoration:none;border-radius:6px}
@@ -126,7 +126,7 @@ section{padding:72px 0}
 .members li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line)}
 .members b{font-family:var(--head);font-weight:700;font-size:16px;color:var(--ink)}
 .members span{display:block;font-size:16px;color:var(--soft);line-height:1.4}
-.members .confirm{color:#8A9C9D;font-style:italic}
+.members sup{font-family:var(--head);font-size:12px;color:var(--mango);font-weight:700;margin-left:2px}
 .note{font-size:15px;color:var(--soft);margin-top:18px;max-width:70ch}
 
 /* Annual meeting */
@@ -271,7 +271,7 @@ footer li{margin:4px 0}
       <div class="officer"><div class="role">Immediate Past Chair</div><h3>Blake Gable</h3><p>Chief Executive Officer, Barron Collier Companies</p></div>
     </div>
     <ul class="members" id="members"></ul>
-    <p class="note">In this mock-up, organizations come from the Chamber's own pages. Where the current site gives only a title, the organization is marked "to confirm".</p>
+    <p class="note"><b style="color:var(--mango)">†</b> The Chamber's current site does not publish this member's organization (and for some, their title). The redesign would show both for everyone, as above for the officers.</p>
   </div>
 </section>
 
@@ -313,8 +313,10 @@ const B=[
  ["Aysegul Timur","President"],["Jamie Ulmer","President & CEO"],["Lisa VanDien",""],["Chris Vernon",""],["Deanna Wallin","CEO & Founder"],["Michael Wynn",""]];
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 document.getElementById('members').innerHTML=B.map(([n,t,o])=>{
-  const line=t&&o?esc(t)+', '+esc(o):t?esc(t)+', <span class="confirm">organization to confirm</span>':'<span class="confirm">title and organization to confirm</span>';
-  return `<li><b>${esc(n)}</b><span>${line}</span></li>`}).join('');
+  // Where the Chamber publishes only a title (or nothing), a dagger says so once, in the note below.
+  const mark=o?'':'<sup title="Organization not published on napleschamber.org">†</sup>';
+  const line=t&&o?esc(t)+', '+esc(o):t?esc(t):'';
+  return `<li><b>${esc(n)}</b>${mark}${line?`<span>${line}</span>`:''}</li>`}).join('');
 </script>
 </body>
 </html>
