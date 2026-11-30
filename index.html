@@ -93,6 +93,15 @@ section{padding:72px 0;scroll-margin-top:84px}
 .ev .tba{color:var(--mango);font-weight:600}
 @media (max-width:640px){.ev{grid-template-columns:70px 1fr}.ev .kind{grid-column:2;justify-self:start}}
 
+.later{margin-top:34px;background:var(--white);border:1px solid var(--line);border-left:6px solid var(--mango);border-radius:14px;padding:22px 24px}
+.later h3{font-size:20px;font-weight:700}
+.later p{margin:4px 0 12px;color:var(--soft);font-size:16px}
+.later ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 32px}
+.later li{padding:10px 0;border-top:1px solid var(--line)}
+.later b{font-family:var(--head);font-weight:700;font-size:16px;color:var(--ink);display:block}
+.later span{font-size:16px;color:var(--soft);line-height:1.4}
+@media (max-width:640px){.later ul{grid-template-columns:1fr}}
+
 /* City Hall panel: quiet, credited */
 .cityhall{background:var(--white);border-top:4px solid var(--teal)}
 .decisions{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
@@ -222,12 +231,17 @@ footer li{margin:4px 0}
     <div class="ev"><div class="d"><b>19</b><span>Tue</span></div><div><h3>Ribbon cutting: Discover Strength Naples</h3><div class="meta">12:00–12:30 pm</div></div><span class="kind">Ribbon cutting</span></div>
     <div class="ev sig"><div class="d"><b>Jan</b><span>2027</span></div><div><h3>Annual Meeting 2027</h3><div class="meta"><span class="tba">Day to be announced.</span> Tickets and sponsorships will open when the date is set. <a href="#annual">About the Annual Meeting</a></div></div><span class="kind">Signature event</span></div>
 
-    <h3 class="month">Later in 2027</h3>
-    <div class="ev sig"><div class="d"><b>TBA</b><span>2027</span></div><div><h3>The Spirit of Naples Gala</h3><div class="meta"><span class="tba">Date to be announced.</span></div></div><span class="kind">Signature event</span></div>
-    <div class="ev sig"><div class="d"><b>TBA</b><span>2027</span></div><div><h3>Business After 5 Member Showcase</h3><div class="meta"><span class="tba">Date to be announced.</span></div></div><span class="kind">Signature event</span></div>
-    <div class="ev sig"><div class="d"><b>TBA</b><span>2027</span></div><div><h3>Chamber Golf Classic</h3><div class="meta"><span class="tba">Date to be announced.</span></div></div><span class="kind">Signature event</span></div>
-    <div class="ev sig"><div class="d"><b>TBA</b><span>2027</span></div><div><h3>Distinguished Public Service Awards</h3><div class="meta"><span class="tba">Date to be announced.</span></div></div><span class="kind">Signature event</span></div>
-    <div class="ev sig"><div class="d"><b>TBA</b><span>2027</span></div><div><h3>Youth Business Fair</h3><div class="meta"><span class="tba">Date to be announced.</span></div></div><span class="kind">Signature event</span></div>
+    <div class="later">
+      <h3>Signature events coming in 2027</h3>
+      <p>Dates will be posted here as soon as they are set.</p>
+      <ul>
+        <li><b>The Spirit of Naples Gala</b><span>An evening for business and community leaders, in support of the Chamber's mission.</span></li>
+        <li><b>Business After 5 Member Showcase</b><span>Exhibitor booths, food and networking across the membership.</span></li>
+        <li><b>Chamber Golf Classic</b><span>A day of golf, hospitality and awards with members and their clients.</span></li>
+        <li><b>Distinguished Public Service Awards</b><span>Honoring Collier County's first responders.</span></li>
+        <li><b>Youth Business Fair</b><span>Students from kindergarten through college sell their products and ideas.</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
