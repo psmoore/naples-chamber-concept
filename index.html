@@ -126,6 +126,36 @@ section{padding:72px 0;scroll-margin-top:84px}
 .tier a{font-family:var(--head);font-weight:700;color:inherit}
 @media (max-width:860px){.tiers{grid-template-columns:1fr}}
 
+/* Directory */
+.directory{background:var(--white)}
+.featured{background:var(--harbor);color:#fff;border-radius:18px;padding:26px 26px 22px;margin-bottom:34px}
+.featured h3{color:#fff;font-size:22px;font-weight:800}
+.featured > p{color:#D6ECEA;margin:6px 0 18px;max-width:70ch}
+.feat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.feat{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px;display:flex;flex-direction:column}
+.feat b{font-family:var(--head);font-size:17px;color:#fff}
+.feat span{font-size:15px;color:#BFDDDA}
+.feat p{font-size:16px;line-height:1.45;color:#fff;margin:10px 0 14px;flex:1}
+.feat .open{align-self:flex-start;font-family:var(--head);font-weight:700;font-size:15px;background:var(--sun);color:var(--ink);text-decoration:none;padding:9px 16px;border-radius:999px}
+.feat .open:hover{background:#ffd54d}
+@media (max-width:980px){.feat-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.feat-grid{grid-template-columns:1fr}}
+.dir-tools{display:flex;flex-direction:column;gap:14px;margin-bottom:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.search input{width:100%;font:inherit;font-size:18px;padding:14px 16px;border:2px solid var(--line);border-radius:12px;background:var(--mist)}
+.search input:focus{outline:none;border-color:var(--teal);background:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font-family:var(--head);font-weight:600;font-size:14px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.count{font-family:var(--head);font-size:14px;color:var(--soft);margin:14px 0 6px}
+.dir{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 40px}
+.dir li{padding:14px 0;border-bottom:1px solid var(--line)}
+.dir b{font-family:var(--head);font-weight:700;font-size:16px;color:var(--ink);display:block}
+.dir .cat{font-size:15px;color:var(--soft);display:block;line-height:1.4}
+.dir .links{font-family:var(--head);font-size:14px;font-weight:600;margin-top:4px;display:flex;gap:16px;flex-wrap:wrap}
+@media (max-width:700px){.dir{grid-template-columns:1fr}}
+.more-btn{margin-top:20px;font-family:var(--head);font-weight:700;font-size:16px;background:none;border:2px solid var(--teal);color:var(--teal);border-radius:999px;padding:10px 22px;cursor:pointer}
+
 /* Board: typeset, not tiles */
 .officers{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-bottom:40px}
 .officer{border-top:4px solid var(--sun);padding-top:12px}
@@ -191,7 +221,7 @@ footer li{margin:4px 0}
         <li><a href="#cityhall">Advocacy</a></li>
         <li><a href="#board">About</a></li>
         <li><a href="#staff">Staff</a></li>
-        <li><a href="https://www.napleschamber.org/member-directory">Directory</a></li>
+        <li><a href="#directory">Directory</a></li>
       </ul>
     </nav>
     <a class="join" href="https://www.napleschamber.org/">Join the Chamber</a>
@@ -287,6 +317,41 @@ footer li{margin:4px 0}
   </div>
 </section>
 
+
+<section id="directory" class="directory">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Member directory</h2><p>909 Chamber members. Search by name or what they do.</p></div></div>
+
+    <div class="featured" aria-label="Members with Munificent alerts">
+      <h3>See what City Hall decided for these members</h3>
+      <p>Four members agreed to share the government alerts Munificent writes for their business. Open one to read them, the way a member would.</p>
+      <div class="feat-grid">
+        <div class="feat"><b>Warren of Naples</b><span>Restaurant, 10th Street South</span>
+          <p>Council backed ending new sidewalk-dining permits and adding fees for existing ones.</p>
+          <a class="open" href="https://munificent.app/app.html?example=warren-of-naples" target="_blank" rel="noopener">Open their alerts</a></div>
+        <div class="feat"><b>The Capri Inn</b><span>Beachfront inn, Gulf Shore Boulevard North</span>
+          <p>New sea turtle lighting rules for beachfront properties are headed to a Council vote.</p>
+          <a class="open" href="https://munificent.app/app.html?example=the-capri-inn" target="_blank" rel="noopener">Open their alerts</a></div>
+        <div class="feat"><b>Naples Transportation &amp; Tours</b><span>Naples Trolley Tours, downtown</span>
+          <p>A microtransit licensing ordinance that could license competitors is due back to Council.</p>
+          <a class="open" href="https://munificent.app/app.html?example=naples-trolley-tours" target="_blank" rel="noopener">Open their alerts</a></div>
+        <div class="feat"><b>Bayfront Inn 5th Ave</b><span>Hotel, Fifth Avenue South</span>
+          <p>Paid parking on Fifth Avenue is advancing, free for city residents.</p>
+          <a class="open" href="https://munificent.app/app.html?example=bayfront-inn-5th-ave" target="_blank" rel="noopener">Open their alerts</a></div>
+      </div>
+    </div>
+
+    <div class="dir-tools">
+      <label class="search"><span class="sr">Search members</span>
+        <input id="q" type="search" placeholder="Search by name or what they do" autocomplete="off"></label>
+      <div class="chips" id="chips" role="group" aria-label="Filter by type of business"></div>
+    </div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <ul class="dir" id="dir"></ul>
+    <button class="more-btn" id="more" type="button">Show more members</button>
+  </div>
+</section>
+
 <section id="board">
   <div class="wrap">
     <div class="sec-head"><div><h2>Board of Directors, 2026</h2><p>Officers first, then members alphabetically by last name, each with title and organization.</p></div></div>
@@ -347,7 +412,7 @@ footer li{margin:4px 0}
 <footer>
   <div class="wrap">
     <div><h4>Greater Naples Chamber</h4><p>2390 Tamiami Trail North, Naples, FL<br>239.262.6376</p></div>
-    <div><h4>Find your way</h4><ul><li><a href="#events">Events</a></li><li><a href="#membership">Membership</a></li><li><a href="#board">Board of Directors</a></li><li><a href="#staff">Chamber staff</a></li><li><a href="https://www.napleschamber.org/member-directory">Member directory</a></li></ul></div>
+    <div><h4>Find your way</h4><ul><li><a href="#events">Events</a></li><li><a href="#membership">Membership</a></li><li><a href="#board">Board of Directors</a></li><li><a href="#staff">Chamber staff</a></li><li><a href="#directory">Member directory</a></li></ul></div>
     <div><h4>About this page</h4><p>An unofficial design mock-up by Munificent. Content is drawn from napleschamber.org on November 30, 2026. Every link to act (join, register, contact) goes to the official site.</p></div>
   </div>
 </footer>
@@ -361,6 +426,31 @@ document.getElementById('members').innerHTML=B.map(([n,t,o])=>{
   const mark=o?'':'<sup title="Organization not published on napleschamber.org">†</sup>';
   const line=t&&o?esc(t)+', '+esc(o):(t||o)?esc(t||o):'';
   return `<li><b>${esc(n)}</b>${mark}${line?`<span>${line}</span>`:''}</li>`}).join('');
+
+// Member directory: from the Chamber's public directory (name, category, phone, website).
+(async function(){
+  let all=[]; try{ all=await (await fetch('members.json')).json(); }catch(e){}
+  const q=document.getElementById('q'), chips=document.getElementById('chips'), list=document.getElementById('dir'),
+        count=document.getElementById('count'), more=document.getElementById('more');
+  if(!all.length){ count.textContent='The directory could not be loaded. Reload the page to try again.'; more.hidden=true; return; }
+  const groups=['All',...[...new Set(all.map(m=>m.g))].sort((a,b)=>a==='Other'?1:b==='Other'?-1:a.localeCompare(b))];
+  let group='All', shown=40;
+  chips.innerHTML=groups.map(g=>`<button type="button" aria-pressed="${g==='All'}" data-g="${esc(g)}">${esc(g)}</button>`).join('');
+  const tel=p=>'+1'+p.replace(/\D/g,'').slice(-10);
+  function draw(){
+    const t=q.value.trim().toLowerCase();
+    const hits=all.filter(m=>(group==='All'||m.g===group)&&(!t||(m.n+' '+m.c).toLowerCase().includes(t)));
+    count.textContent=hits.length===all.length?`${all.length} members`:`${hits.length} of ${all.length} members`;
+    list.innerHTML=hits.slice(0,shown).map(m=>`<li><b>${esc(m.n)}</b><span class="cat">${esc(m.c||m.g)}</span><span class="links">${m.p?`<a href="tel:${tel(m.p)}">${esc(m.p)}</a>`:''}${m.w?`<a href="${esc(m.w)}" target="_blank" rel="noopener">Website</a>`:''}</span></li>`).join('')
+      || '<li>No members match. Try fewer words, or choose All.</li>';
+    more.hidden=hits.length<=shown;
+  }
+  q.addEventListener('input',()=>{shown=40;draw();});
+  chips.addEventListener('click',e=>{const b=e.target.closest('button'); if(!b) return; group=b.dataset.g; shown=40;
+    chips.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); draw();});
+  more.addEventListener('click',()=>{shown+=60;draw();});
+  draw();
+})();
 </script>
 </body>
 </html>
