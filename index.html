@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Concept redesign: Greater Naples Chamber (unofficial mock-up by Munificent)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#077477; --harbor:#045052; --sun:#FFC512; --mango:#F7941D;
+  --mist:#F2F7F6; --ink:#13282A; --soft:#4A6264; --line:#CFE0DE; --white:#FFFFFF;
+  --head:'Montserrat',system-ui,sans-serif; --body:'Source Serif 4',Georgia,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--mist);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.65}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--mango);outline-offset:3px;border-radius:3px}
+h1,h2,h3,h4{font-family:var(--head);color:var(--harbor);line-height:1.2;margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+
+/* Disclaimer: unmistakable, first thing on the page */
+.disclaimer{background:var(--ink);color:#fff;font-family:var(--head);font-size:14px;line-height:1.45;padding:10px 0;text-align:center}
+.disclaimer strong{color:var(--sun)}
+.disclaimer a{color:#fff}
+
+/* Header */
+header.site{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.bar{display:flex;align-items:center;gap:28px;min-height:84px}
+.logo img{height:58px;width:auto;display:block}
+nav.main{margin-left:auto}
+nav.main ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+nav.main a{display:block;padding:10px 14px;font-family:var(--head);font-weight:600;font-size:16px;color:var(--ink);text-decoration:none;border-radius:6px}
+nav.main a:hover{background:var(--mist);color:var(--teal)}
+.join{font-family:var(--head);font-weight:700;font-size:16px;background:var(--mango);color:var(--ink);text-decoration:none;padding:12px 22px;border-radius:999px;white-space:nowrap}
+.join:hover{background:#ffa43b}
+.menu-btn{display:none;margin-left:auto;font-family:var(--head);font-weight:700;font-size:16px;background:none;border:2px solid var(--teal);color:var(--teal);border-radius:8px;padding:8px 14px}
+@media (max-width:900px){
+  nav.main{display:none;width:100%;margin:0}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;padding:0 0 14px}
+  .bar{flex-wrap:wrap}
+  .menu-btn{display:block}
+  .bar .join{display:none}
+}
+
+/* Hero: the sun rises behind the next dates */
+.hero{background:var(--teal);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;right:-140px;bottom:-260px;width:620px;height:620px;border-radius:50%;
+  background:radial-gradient(circle,var(--sun) 0 34%,transparent 34.5%),
+  repeating-conic-gradient(from 0deg,rgba(255,197,18,.55) 0 4deg,transparent 4deg 15deg);
+  -webkit-mask:radial-gradient(circle,#000 0 62%,transparent 63%);mask:radial-gradient(circle,#000 0 62%,transparent 63%);opacity:.9}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:48px;padding-top:64px;padding-bottom:72px;align-items:center}
+.hero h1{color:#fff;font-size:clamp(34px,4.6vw,54px);font-weight:800;letter-spacing:-.01em;max-width:13ch}
+.hero p{font-size:20px;max-width:34ch;margin:18px 0 28px;color:#E3F2F1}
+.hero .join{display:inline-block}
+.hero .more{color:#fff;margin-left:18px;font-family:var(--head);font-weight:600}
+.nextup{background:rgba(4,80,82,.86);border-radius:16px;padding:22px 22px 10px;backdrop-filter:blur(2px)}
+.nextup h2{color:#fff;font-size:18px;font-weight:700;margin-bottom:12px}
+.ev-mini{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;padding:12px 0;border-top:1px solid rgba(255,255,255,.16);color:#fff;text-decoration:none}
+.ev-mini:first-of-type{border-top:0}
+.ev-mini .d{background:var(--sun);color:var(--ink);border-radius:12px;text-align:center;padding:6px 0;font-family:var(--head)}
+.ev-mini .d b{display:block;font-size:28px;line-height:1;font-weight:800}
+.ev-mini .d span{font-size:13px;font-weight:700}
+.ev-mini .t{font-family:var(--head);font-weight:600;font-size:16px;line-height:1.3}
+.ev-mini .w{font-size:15px;color:#CDE7E5}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:44px}}
+
+/* Sections */
+section{padding:72px 0}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:20px;margin-bottom:28px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(28px,3.2vw,38px);font-weight:800}
+.sec-head p{margin:6px 0 0;color:var(--soft);max-width:60ch}
+.sec-head a{font-family:var(--head);font-weight:700}
+
+/* Events: dates first, always */
+.month{font-family:var(--head);font-size:20px;font-weight:700;color:var(--teal);margin:34px 0 10px}
+.month:first-of-type{margin-top:0}
+.ev{display:grid;grid-template-columns:86px 1fr auto;gap:20px;align-items:center;background:var(--white);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+.ev .d{font-family:var(--head);text-align:center;border-right:2px solid var(--sun);padding-right:16px}
+.ev .d b{display:block;font-size:34px;font-weight:800;color:var(--harbor);line-height:1}
+.ev .d span{font-size:14px;font-weight:700;color:var(--soft)}
+.ev h3{font-size:18px;font-weight:700;color:var(--ink)}
+.ev .meta{font-size:16px;color:var(--soft);margin-top:2px}
+.ev .kind{font-family:var(--head);font-size:13px;font-weight:700;color:var(--harbor);background:#DDEEEC;border-radius:999px;padding:5px 12px;white-space:nowrap}
+.ev.sig{border-left:6px solid var(--mango)}
+.ev.sig .kind{background:#FDE7CC}
+.ev .tba{color:var(--mango);font-weight:600}
+@media (max-width:640px){.ev{grid-template-columns:70px 1fr}.ev .kind{grid-column:2;justify-self:start}}
+
+/* City Hall panel: quiet, credited */
+.cityhall{background:var(--white);border-top:4px solid var(--teal)}
+.decisions{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:0 48px}
+.decisions li{padding:18px 0;border-bottom:1px solid var(--line)}
+.decisions .when{font-family:var(--head);font-size:14px;font-weight:700;color:var(--teal)}
+.decisions h3{font-size:18px;font-weight:700;color:var(--ink);margin:4px 0 4px}
+.decisions p{margin:0;font-size:16px;color:var(--soft)}
+.credit{margin-top:22px;font-size:15px;color:var(--soft)}
+@media (max-width:760px){.decisions{grid-template-columns:1fr}}
+
+/* Membership */
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tier{background:var(--white);border-radius:16px;padding:26px;border:1px solid var(--line)}
+.tier.feature{background:var(--harbor);color:#fff;border-color:var(--harbor)}
+.tier.feature h3,.tier.feature .price{color:#fff}
+.tier h3{font-size:22px;font-weight:800}
+.tier .for{margin:6px 0 14px;font-size:17px}
+.tier .price{font-family:var(--head);font-weight:600;font-size:15px;color:var(--soft);margin-bottom:12px}
+.tier ul{margin:0 0 20px;padding-left:20px}
+.tier li{margin:4px 0}
+.tier a{font-family:var(--head);font-weight:700;color:inherit}
+@media (max-width:860px){.tiers{grid-template-columns:1fr}}
+
+/* Board: typeset, not tiles */
+.officers{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;margin-bottom:40px}
+.officer{border-top:4px solid var(--sun);padding-top:12px}
+.officer .role{font-family:var(--head);font-size:14px;font-weight:700;color:var(--teal)}
+.officer h3{font-size:19px;margin:4px 0 2px;color:var(--ink)}
+.officer p{margin:0;font-size:16px;color:var(--soft);line-height:1.4}
+@media (max-width:980px){.officers{grid-template-columns:repeat(2,1fr)}}
+.members{columns:3 280px;column-gap:40px;margin:0;padding:0;list-style:none}
+.members li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--line)}
+.members b{font-family:var(--head);font-weight:700;font-size:16px;color:var(--ink)}
+.members span{display:block;font-size:16px;color:var(--soft);line-height:1.4}
+.members .confirm{color:#8A9C9D;font-style:italic}
+.note{font-size:15px;color:var(--soft);margin-top:18px;max-width:70ch}
+
+/* Annual meeting */
+.annual{background:var(--harbor);color:#fff}
+.annual .wrap{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
+.bigdate{font-family:var(--head);text-align:center;background:var(--sun);color:var(--ink);border-radius:20px;padding:22px 30px}
+.bigdate b{display:block;font-size:56px;font-weight:800;line-height:1}
+.bigdate span{font-size:16px;font-weight:700}
+.annual h2{color:#fff;font-size:clamp(28px,3vw,36px);font-weight:800}
+.annual p{color:#D6ECEA;max-width:62ch}
+.annual .tba{color:var(--sun);font-family:var(--head);font-weight:700}
+@media (max-width:760px){.annual .wrap{grid-template-columns:1fr}}
+
+footer{background:var(--ink);color:#C9D8D8;padding:48px 0;font-size:16px}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:32px}
+footer h4{color:#fff;font-size:16px;margin-bottom:10px}
+footer a{color:#fff}
+footer ul{list-style:none;margin:0;padding:0}
+footer li{margin:4px 0}
+@media (max-width:760px){footer .wrap{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="disclaimer" role="note">
+  <strong>Not the official Greater Naples Chamber website.</strong>
+  This is an unofficial design mock-up created by Munificent. The real site is
+  <a href="https://www.napleschamber.org/">napleschamber.org</a>.
+</div>
+
+<header class="site">
+  <div class="wrap bar">
+    <a class="logo" href="#top" aria-label="Greater Naples Chamber, home">
+      <img src="https://assets-002.noviams.com/novi-file-uploads/gnc/structure/main_logo.png" alt="Greater Naples Chamber">
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="mainnav" onclick="const n=document.getElementById('mainnav');const o=n.classList.toggle('open');this.setAttribute('aria-expanded',o)">Menu</button>
+    <nav class="main" id="mainnav" aria-label="Main">
+      <ul>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#membership">Membership</a></li>
+        <li><a href="#cityhall">Advocacy</a></li>
+        <li><a href="#board">About</a></li>
+        <li><a href="https://www.napleschamber.org/member-directory">Directory</a></li>
+      </ul>
+    </nav>
+    <a class="join" href="https://www.napleschamber.org/">Join the Chamber</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Where Collier County does business</h1>
+      <p>Since 1947, the Greater Naples Chamber has connected local businesses, spoken up for them, and helped them grow.</p>
+      <a class="join" href="https://www.napleschamber.org/">Join the Chamber</a>
+      <a class="more" href="#events">See all events</a>
+    </div>
+    <div class="nextup" aria-label="Next three events">
+      <h2>Coming up</h2>
+      <a class="ev-mini" href="#events"><div class="d"><span>Dec</span><b>3</b></div>
+        <div><div class="t">Ribbon cutting: Huntington National Bank</div><div class="w">Thursday, 4:00–4:30 pm</div></div></a>
+      <a class="ev-mini" href="#events"><div class="d"><span>Dec</span><b>4</b></div>
+        <div><div class="t">Ribbon cutting: Valvoline Instant Oil Change</div><div class="w">Friday, 11:00–11:30 am</div></div></a>
+      <a class="ev-mini" href="#events"><div class="d"><span>Dec</span><b>10</b></div>
+        <div><div class="t">Jingle &amp; Mingle 2026</div><div class="w">Thursday, 5:00–7:00 pm</div></div></a>
+    </div>
+  </div>
+</div>
+
+<section id="events">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2>Events</h2><p>Every event shows its date and time. Signature events are marked in orange.</p></div>
+      <a href="https://www.napleschamber.org/events/">Full calendar on napleschamber.org</a>
+    </div>
+
+    <h3 class="month">December 2026</h3>
+    <div class="ev"><div class="d"><b>3</b><span>Thu</span></div><div><h3>Ribbon cutting: Huntington National Bank</h3><div class="meta">4:00–4:30 pm</div></div><span class="kind">Ribbon cutting</span></div>
+    <div class="ev"><div class="d"><b>4</b><span>Fri</span></div><div><h3>Ribbon cutting: Valvoline Instant Oil Change</h3><div class="meta">11:00–11:30 am</div></div><span class="kind">Ribbon cutting</span></div>
+    <div class="ev"><div class="d"><b>9</b><span>Wed</span></div><div><h3>Ribbon cutting: Sogility Naples</h3><div class="meta">2:00–2:30 pm</div></div><span class="kind">Ribbon cutting</span></div>
+    <div class="ev sig"><div class="d"><b>10</b><span>Thu</span></div><div><h3>Jingle &amp; Mingle 2026</h3><div class="meta">5:00–7:00 pm. The annual holiday celebration and toy drive for local children and families.</div></div><span class="kind">Signature event</span></div>
+    <div class="ev"><div class="d"><b>11</b><span>Fri</span></div><div><h3>Micro Business Council</h3><div class="meta">7:45–8:45 am</div></div><span class="kind">Council</span></div>
+    <div class="ev"><div class="d"><b>11</b><span>Fri</span></div><div><h3>Member Success Orientation</h3><div class="meta">9:00–10:00 am. For new members getting started.</div></div><span class="kind">Members</span></div>
+    <div class="ev"><div class="d"><b>15</b><span>Tue</span></div><div><h3>Ribbon cutting: MOKE America Naples</h3><div class="meta">2:00–2:30 pm</div></div><span class="kind">Ribbon cutting</span></div>
+    <div class="ev"><div class="d"><b>15</b><span>Tue</span></div><div><h3>Ribbon cutting: Naples Jewelry Association</h3><div class="meta">4:00–4:30 pm</div></div><span class="kind">Ribbon cutting</span></div>
+    <div class="ev"><div class="d"><b>16</b><span>Wed</span></div><div><h3>Chamber University: Your Voice Is a Leadership Asset</h3><div class="meta">9:00–10:00 am</div></div><span class="kind">Learning</span></div>
+    <div class="ev"><div class="d"><b>17</b><span>Thu</span></div><div><h3>Ribbon cutting: USA Vein Clinics</h3><div class="meta">12:00–12:30 pm</div></div><span class="kind">Ribbon cutting</span></div>
+
+    <h3 class="month">January 2027</h3>
+    <div class="ev"><div class="d"><b>6</b><span>Wed</span></div><div><h3>Ribbon cutting: Beverly's Angels Inc.</h3><div class="meta">2:00–2:30 pm</div></div><span class="kind">Ribbon cutting</span></div>
+    <div class="ev"><div class="d"><b>19</b><span>Tue</span></div><div><h3>Ribbon cutting: Discover Strength Naples</h3><div class="meta">12:00–12:30 pm</div></div><span class="kind">Ribbon cutting</span></div>
+    <div class="ev sig"><div class="d"><b>Jan</b><span>2027</span></div><div><h3>Annual Meeting 2027</h3><div class="meta"><span class="tba">Day to be announced.</span> Tickets and sponsorships will open when the date is set. <a href="#annual">About the Annual Meeting</a></div></div><span class="kind">Signature event</span></div>
+
+    <h3 class="month">Later in 2027</h3>
+    <div class="ev sig"><div class="d"><b>TBA</b><span>2027</span></div><div><h3>The Spirit of Naples Gala</h3><div class="meta"><span class="tba">Date to be announced.</span></div></div><span class="kind">Signature event</span></div>
+    <div class="ev sig"><div class="d"><b>TBA</b><span>2027</span></div><div><h3>Business After 5 Member Showcase</h3><div class="meta"><span class="tba">Date to be announced.</span></div></div><span class="kind">Signature event</span></div>
+    <div class="ev sig"><div class="d"><b>TBA</b><span>2027</span></div><div><h3>Chamber Golf Classic</h3><div class="meta"><span class="tba">Date to be announced.</span></div></div><span class="kind">Signature event</span></div>
+    <div class="ev sig"><div class="d"><b>TBA</b><span>2027</span></div><div><h3>Distinguished Public Service Awards</h3><div class="meta"><span class="tba">Date to be announced.</span></div></div><span class="kind">Signature event</span></div>
+    <div class="ev sig"><div class="d"><b>TBA</b><span>2027</span></div><div><h3>Youth Business Fair</h3><div class="meta"><span class="tba">Date to be announced.</span></div></div><span class="kind">Signature event</span></div>
+  </div>
+</section>
+
+<section id="cityhall" class="cityhall">
+  <div class="wrap">
+    <div class="sec-head">
+      <div><h2>This month at City Hall</h2><p>Decisions from City of Naples and Collier County meetings that affect local businesses.</p></div>
+      <a href="https://www.napleschamber.org/">Advocacy &amp; public policy</a>
+    </div>
+    <ul class="decisions">
+      <li><div class="when">City Council, Nov 18</div><h3>Legislative priorities finalized for the Dec 7 delegation meeting</h3><p>Includes home-rule items such as HB 4005 and SB 180, and a US 41 rebuild request to FDOT.</p></li>
+      <li><div class="when">City Council, Nov 16</div><h3>New minimum seawall height for Naples Bay and canals goes to the Planning Advisory Board</h3><p>A draft ordinance; waterfront properties and marinas will want to follow it.</p></li>
+      <li><div class="when">Tourist Development Council, Nov 17</div><h3>Tourist tax increase passed; how to split the extra penny comes next</h3><p>Largely aimed at the sports complex; arts and culture grant materials head to the County Commission.</p></li>
+      <li><div class="when">City Council, Oct 19</div><h3>Fifth Avenue paid parking proposal due back to Council</h3><p>Downtown merchants, restaurants and their customers are most affected.</p></li>
+    </ul>
+    <p class="credit">Chamber members can get alerts written for their own business. Meetings are read for the Chamber by Munificent.</p>
+  </div>
+</section>
+
+<section id="membership">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Membership</h2><p>Three ways to join. Prices vary by business; the Chamber bills annually.</p></div></div>
+    <div class="tiers">
+      <div class="tier"><h3>Traditional</h3><p class="for">For businesses ready to grow in the local community.</p><div class="price">Price varies, billed annually</div>
+        <ul><li>Business visibility</li><li>Meaningful connections</li><li>Growth support</li><li>Member savings</li></ul><a href="https://www.napleschamber.org/">Membership details</a></div>
+      <div class="tier feature"><h3>Investor</h3><p class="for">For organizations that want to shape the region's economy.</p><div class="price">Investment varies, billed annually</div>
+        <ul><li>Distinguished brand placement</li><li>Elite recognition</li><li>A voice in economic growth</li><li>Concierge-level engagement</li></ul><a href="https://www.napleschamber.org/">Become a Premier Partner</a></div>
+      <div class="tier"><h3>Non-profit</h3><p class="for">For organizations serving the Collier County community.</p><div class="price">Price varies, billed annually</div>
+        <ul><li>Community visibility</li><li>Purposeful connections</li><li>Mission-aligned support</li><li>Cost-saving benefits</li></ul><a href="https://www.napleschamber.org/">Non-profit membership</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="board">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Board of Directors, 2026</h2><p>Officers first, then members alphabetically. Each listing shows a title and the organization it belongs to.</p></div></div>
+    <div class="officers">
+      <div class="officer"><div class="role">Chair</div><h3>Jason Korn</h3><p>Managing Shareholder, Florida, Dentons Cohen &amp; Grigsby</p></div>
+      <div class="officer"><div class="role">Chair-elect</div><h3>Michael Moore</h3><p>Owner and Partner, The Turtle Club Restaurant</p></div>
+      <div class="officer"><div class="role">Vice Chair, Partnership</div><h3>Matthew Zwack</h3><p>Senior Director, Client Relations, Owen-Ames-Kimball</p></div>
+      <div class="officer"><div class="role">Vice Chair, Development</div><h3>Hector Sanchez</h3><p>CEO, PCK Partners, LLC</p></div>
+      <div class="officer"><div class="role">Immediate Past Chair</div><h3>Blake Gable</h3><p>Chief Executive Officer, Barron Collier Companies</p></div>
+    </div>
+    <ul class="members" id="members"></ul>
+    <p class="note">In this mock-up, organizations come from the Chamber's own pages. Where the current site gives only a title, the organization is marked "to confirm".</p>
+  </div>
+</section>
+
+<section id="annual" class="annual">
+  <div class="wrap">
+    <div class="bigdate"><span>January</span><b>2027</b><span>Day to be announced</span></div>
+    <div>
+      <h2>Annual Meeting 2027</h2>
+      <p>The Chamber's start-of-year gathering: a look back at the past year, recognition of leadership and community impact, and the priorities shaping Collier County in the year ahead.</p>
+      <p class="tba">The date, venue and tickets will be posted here as soon as they are set.</p>
+      <p>In 2026 the meeting featured keynote speaker Joe Sweeney, with breakfast and networking. For sponsorships, contact Jamie Wylie, Vice President, Membership &amp; Corporate Partnerships.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><h4>Greater Naples Chamber</h4><p>2390 Tamiami Trail North, Naples, FL<br>239.262.6376</p></div>
+    <div><h4>Find your way</h4><ul><li><a href="#events">Events</a></li><li><a href="#membership">Membership</a></li><li><a href="#board">Board of Directors</a></li><li><a href="https://www.napleschamber.org/member-directory">Member directory</a></li></ul></div>
+    <div><h4>About this page</h4><p>An unofficial design mock-up by Munificent. Content is drawn from napleschamber.org on November 30, 2026. Every link to act (join, register, contact) goes to the official site.</p></div>
+  </div>
+</footer>
+
+<script>
+// Board members, as listed on napleschamber.org. Organization only where the Chamber publishes it.
+const B=[
+ ["Derrick Ayers",""],["Bill Barker","Founder & CEO"],["Theodore Bill","CEO"],["Michelle Borders","Co-Founder, NNS"],
+ ["Russell Budd","Founding Partner"],["Scott Burgess",""],["Jenna Buzzacco-Foerster","Senior Director of Public Affairs"],
+ ["Cory Carlson","Regional Commercial Director"],["Eileen Connolly-Keesler","President & CEO"],["Kristen Coury","CEO & Producing Artistic Director"],
+ ["Andrew Cribbs","CEO & Co-Founder","Onda Housing Group"],["Mary Beth Geier","Florida Director","RMSFF"],["Dudley Goodlette",""],
+ ["David Gordley","EVP, Market President"],["Andrew Hill","President & Co-Founder"],["Clark Hill",""],["Paul Hiltz","CEO"],
+ ["Cotrenia Hood","CEO","Steel Bleu Consulting Firm"],["Buddy Hornbeck","Area Vice President"],["Bradford Hyde","Director of Consulting","OneDigital Investment Advisors"],
+ ["Jennifer Johnson",""],["Claudine Leger-Wetzel",""],["Cee Cee Marinelli","Vice President of Commercial Leasing"],["Roberto Moreno","President & CEO","FC Naples"],
+ ["Matthew Morinello",""],["Mary Morton","Chief Financial Officer"],["Alon Naftali","Senior Vice President, Commercial Middle Market Team Lead"],["Patrick O'Connor",""],
+ ["Amy Patterson","County Manager","Collier County"],["Margarita Pazmino","Vice President of Development"],["Kevin Rambosk",""],["Eloy Ricardo","Fire Chief"],
+ ["Leslie Ricciardelli","Superintendent"],["Garrett Richter","EVP, Market President"],["Adam Ryzenman","Senior Vice President"],["Julie Schmelzle","Senior Vice President, Senior Client Manager"],
+ ["John Schmieding","Senior Vice President, General Counsel"],["Jeanne Seewald",""],["Paul Selvidio","Chief Operating Officer"],["Chris Simoneau","Chief Development, Marketing & Communications Officer"],
+ ["Aysegul Timur","President"],["Jamie Ulmer","President & CEO"],["Lisa VanDien",""],["Chris Vernon",""],["Deanna Wallin","CEO & Founder"],["Michael Wynn",""]];
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+document.getElementById('members').innerHTML=B.map(([n,t,o])=>{
+  const line=t&&o?esc(t)+', '+esc(o):t?esc(t)+', <span class="confirm">organization to confirm</span>':'<span class="confirm">title and organization to confirm</span>';
+  return `<li><b>${esc(n)}</b><span>${line}</span></li>`}).join('');
+</script>
+</body>
+</html>
