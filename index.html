@@ -289,7 +289,7 @@ footer li{margin:4px 0}
 
 <section id="board">
   <div class="wrap">
-    <div class="sec-head"><div><h2>Board of Directors, 2026</h2><p>Officers first, then members alphabetically. Each listing shows a title and the organization it belongs to.</p></div></div>
+    <div class="sec-head"><div><h2>Board of Directors, 2026</h2><p>Officers first, then members alphabetically by last name, each with title and organization.</p></div></div>
     <div class="officers">
       <div class="officer"><div class="role">Chair</div><h3>Jason Korn</h3><p>Managing Shareholder, Florida, Dentons Cohen &amp; Grigsby</p></div>
       <div class="officer"><div class="role">Chair-elect</div><h3>Michael Moore</h3><p>Owner and Partner, The Turtle Club Restaurant</p></div>
@@ -298,7 +298,7 @@ footer li{margin:4px 0}
       <div class="officer"><div class="role">Immediate Past Chair</div><h3>Blake Gable</h3><p>Chief Executive Officer, Barron Collier Companies</p></div>
     </div>
     <ul class="members" id="members"></ul>
-    <p class="note"><b style="color:var(--mango)">†</b> The Chamber's current site does not publish this member's organization (and for some, their title). The redesign would show both for everyone, as above for the officers.</p>
+    <p class="note"><b style="color:var(--mango)">†</b> Organization not confirmed. The Chamber's current board page lists most members without their organization; for this mock-up we added them from the Chamber's own member pages and the organizations' websites.</p>
   </div>
 </section>
 
@@ -353,25 +353,13 @@ footer li{margin:4px 0}
 </footer>
 
 <script>
-// Board members, as listed on napleschamber.org. Organization only where the Chamber publishes it.
-const B=[
- ["Derrick Ayers",""],["Bill Barker","Founder & CEO"],["Theodore Bill","CEO"],["Michelle Borders","Co-Founder, NNS"],
- ["Russell Budd","Founding Partner"],["Scott Burgess",""],["Jenna Buzzacco-Foerster","Senior Director of Public Affairs"],
- ["Cory Carlson","Regional Commercial Director"],["Eileen Connolly-Keesler","President & CEO"],["Kristen Coury","CEO & Producing Artistic Director"],
- ["Andrew Cribbs","CEO & Co-Founder","Onda Housing Group"],["Mary Beth Geier","Florida Director","RMSFF"],["Dudley Goodlette",""],
- ["David Gordley","EVP, Market President"],["Andrew Hill","President & Co-Founder"],["Clark Hill",""],["Paul Hiltz","CEO"],
- ["Cotrenia Hood","CEO","Steel Bleu Consulting Firm"],["Buddy Hornbeck","Area Vice President"],["Bradford Hyde","Director of Consulting","OneDigital Investment Advisors"],
- ["Jennifer Johnson",""],["Claudine Leger-Wetzel",""],["Cee Cee Marinelli","Vice President of Commercial Leasing"],["Roberto Moreno","President & CEO","FC Naples"],
- ["Matthew Morinello",""],["Mary Morton","Chief Financial Officer"],["Alon Naftali","Senior Vice President, Commercial Middle Market Team Lead"],["Patrick O'Connor",""],
- ["Amy Patterson","County Manager","Collier County"],["Margarita Pazmino","Vice President of Development"],["Kevin Rambosk",""],["Eloy Ricardo","Fire Chief"],
- ["Leslie Ricciardelli","Superintendent"],["Garrett Richter","EVP, Market President"],["Adam Ryzenman","Senior Vice President"],["Julie Schmelzle","Senior Vice President, Senior Client Manager"],
- ["John Schmieding","Senior Vice President, General Counsel"],["Jeanne Seewald",""],["Paul Selvidio","Chief Operating Officer"],["Chris Simoneau","Chief Development, Marketing & Communications Officer"],
- ["Aysegul Timur","President"],["Jamie Ulmer","President & CEO"],["Lisa VanDien",""],["Chris Vernon",""],["Deanna Wallin","CEO & Founder"],["Michael Wynn",""]];
+// Board members (napleschamber.org board list), with organizations from the Chamber's own member pages and employers' sites, Nov 2026.
+const B=[["Derrick Ayers", "", "OFDC Commercial Interiors"], ["Bill Barker", "Founder & CEO", "Barker Strategic Solutions"], ["Theodore Bill", "CEO", "Wire Experts Group (Pelican Wire)"], ["Michelle Borders", "Co-Founder", "Naples Network Services"], ["Russell Budd", "Founding Partner", "PBS Contractors"], ["Scott Burgess", "CEO", "David Lawrence Centers for Behavioral Health"], ["Jenna Buzzacco-Foerster", "Senior Director of Public Affairs", "Gravina, Smith, Matte & Arnold Marketing and Public Relations"], ["Cory Carlson", "Regional Commercial Director", "Naples Beach Club, A Four Seasons Resort"], ["Eileen Connolly-Keesler", "President & CEO", "Collier Community Foundation"], ["Kristen Coury", "CEO & Producing Artistic Director", "Gulfshore Playhouse"], ["Andrew Cribbs", "CEO & Co-Founder", "Onda Housing Group"], ["Mary Beth Geier", "Florida Director", "Richard M. Schulze Family Foundation"], ["Dudley Goodlette", "", ""], ["David Gordley", "EVP, Market President", "First Horizon Bank"], ["Andrew Hill", "President & Co-Founder", "Andrew Hill Investment Advisors"], ["Clark Hill", "General Manager", "Hilton Naples"], ["Paul Hiltz", "CEO", "NCH (Naples Comprehensive Health)"], ["Cotrenia Hood", "CEO", "Steel Bleu Consulting Firm"], ["Buddy Hornbeck", "Area Vice President", "Gallagher"], ["Bradford Hyde", "Director of Consulting", "OneDigital Investment Advisors"], ["Jennifer Johnson", "", "True Fashionistas"], ["Claudine Leger-Wetzel", "Vice President of Sales and Marketing", "Stock Development"], ["Cee Cee Marinelli", "Vice President of Commercial Leasing", "Barron Collier Companies"], ["Roberto Moreno", "President & CEO", "FC Naples"], ["Matthew Morinello", "National Accounts", "Prime Therapeutics"], ["Mary Morton", "Chief Financial Officer", "Moorings Park"], ["Alon Naftali", "Senior Vice President, Commercial Middle Market Team Lead", "Fifth Third Bank"], ["Patrick O'Connor", "Realtor", "Premier Sotheby's International Realty"], ["Amy Patterson", "County Manager", "Collier County"], ["Margarita Pazmino", "Vice President of Development", "Pulte Family Charitable Foundation"], ["Kevin Rambosk", "Sheriff", "Collier County Sheriff's Office"], ["Eloy Ricardo", "Fire Chief", "North Collier Fire Control & Rescue District"], ["Leslie Ricciardelli", "Superintendent", "Collier County Public Schools"], ["Garrett Richter", "EVP, Market President", "Sunflower Bank"], ["Adam Ryzenman", "Senior Vice President", "First Citizens Bank"], ["Julie Schmelzle", "Senior Vice President, Senior Client Manager", "Bank of America"], ["John Schmieding", "Senior Vice President, General Counsel", "Arthrex"], ["Jeanne Seewald", "Attorney", "Hahn Loeser & Parks LLP"], ["Paul Selvidio", "Head of School", "Community School of Naples"], ["Chris Simoneau", "Chief Development, Marketing & Communications Officer", "Lee Health"], ["Aysegul Timur", "President", "Florida Gulf Coast University"], ["Jamie Ulmer", "President & CEO", "Healthcare Network"], ["Lisa VanDien", "General Counsel & Vice President", "London Bay Homes"], ["Chris Vernon", "Attorney", "Vernon Litigation Group"], ["Deanna Wallin", "CEO & Founder", "Naples Soap Company"], ["Michael Wynn", "President", "Sunshine Ace Hardware"]];
 const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 document.getElementById('members').innerHTML=B.map(([n,t,o])=>{
   // Where the Chamber publishes only a title (or nothing), a dagger says so once, in the note below.
   const mark=o?'':'<sup title="Organization not published on napleschamber.org">†</sup>';
-  const line=t&&o?esc(t)+', '+esc(o):t?esc(t):'';
+  const line=t&&o?esc(t)+', '+esc(o):(t||o)?esc(t||o):'';
   return `<li><b>${esc(n)}</b>${mark}${line?`<span>${line}</span>`:''}</li>`}).join('');
 </script>
 </body>
