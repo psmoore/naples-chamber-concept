@@ -139,6 +139,16 @@ section{padding:72px 0;scroll-margin-top:84px}
 .members sup{font-family:var(--head);font-size:12px;color:var(--mango);font-weight:700;margin-left:2px}
 .note{font-size:15px;color:var(--soft);margin-top:18px;max-width:70ch}
 
+/* Staff: grouped by what a member needs */
+.staff{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px}
+.staff h3{font-size:17px;font-weight:700;color:var(--teal);margin-bottom:6px}
+.staff .p{padding:10px 0;border-top:1px solid var(--line)}
+.staff .p b{font-family:var(--head);font-weight:700;font-size:16px;color:var(--ink);display:block}
+.staff .p span{display:block;font-size:16px;color:var(--soft);line-height:1.4}
+.staff .p a{font-family:var(--head);font-weight:600;font-size:15px}
+@media (max-width:900px){.staff{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.staff{grid-template-columns:1fr}}
+
 /* Annual meeting */
 .annual{background:var(--harbor);color:#fff}
 .annual .wrap{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
@@ -179,6 +189,7 @@ footer li{margin:4px 0}
         <li><a href="#membership">Membership</a></li>
         <li><a href="#cityhall">Advocacy</a></li>
         <li><a href="#board">About</a></li>
+        <li><a href="#staff">Staff</a></li>
         <li><a href="https://www.napleschamber.org/member-directory">Directory</a></li>
       </ul>
     </nav>
@@ -290,6 +301,35 @@ footer li{margin:4px 0}
   </div>
 </section>
 
+
+<section id="staff">
+  <div class="wrap">
+    <div class="sec-head"><div><h2>Chamber staff</h2><p>Who to call, by what you need. Main line (239) 262-6376.</p></div></div>
+    <div class="staff">
+      <div class="group"><h3>Joining or your membership</h3>
+        <div class="p"><b>Jamie Wylie</b><span>Vice President, Membership &amp; Corporate Partnerships</span><a href="tel:+12392987934">(239) 298-7934</a></div>
+        <div class="p"><b>Tina Cirakovic</b><span>Associate Manager, Member Success</span><a href="tel:+12393991425">(239) 399-1425</a></div></div>
+      <div class="group"><h3>Events and sponsorships</h3>
+        <div class="p"><b>Jay Grant-Wright</b><span>Associate Director, Events &amp; Sponsor Engagement</span><a href="tel:+12394032903">(239) 403-2903</a></div>
+        <div class="p"><b>Jamie Wylie</b><span>Sponsorship opportunities</span><a href="tel:+12392987934">(239) 298-7934</a></div></div>
+      <div class="group"><h3>Leadership Collier</h3>
+        <div class="p"><b>Emily Budd S.</b><span>Manager, Leadership Collier Programs</span><a href="tel:+12392626376">Main line</a></div></div>
+      <div class="group"><h3>Workforce and talent</h3>
+        <div class="p"><b>Adriana Buitrago</b><span>Director, Workforce Initiatives</span><a href="tel:+12394032913">(239) 403-2913</a></div></div>
+      <div class="group"><h3>Marketing, news and your brand</h3>
+        <div class="p"><b>Landen Collins</b><span>Director, Brand Engagement</span><a href="tel:+12394032910">(239) 403-2910</a></div>
+        <div class="p"><b>Mary Seslar</b><span>Lead Specialist, Marketing &amp; Design</span><a href="tel:+12392626376">Main line</a></div></div>
+      <div class="group"><h3>Leadership and finance</h3>
+        <div class="p"><b>Kristina Park</b><span>President &amp; CEO</span><a href="tel:+12392626376">(239) 262-6376</a></div>
+        <div class="p"><b>Kevin Young</b><span>Chief Financial Officer</span><a href="tel:+12392626376">Main line</a></div>
+        <div class="p"><b>Stephanie Dixon</b><span>Administrator, Corporate Governance &amp; Finance</span><a href="tel:+12394032912">(239) 403-2912</a></div></div>
+      <div class="group"><h3>The office</h3>
+        <div class="p"><b>Heather Gage</b><span>Director, Executive &amp; Office Operations</span><a href="tel:+12394842119">(239) 484-2119</a></div>
+        <div class="p"><b>Bobbi Bright</b><span>Administrative &amp; Office Assistant</span><a href="tel:+12392626376">Main line</a></div></div>
+    </div>
+  </div>
+</section>
+
 <section id="annual" class="annual">
   <div class="wrap">
     <div class="bigdate"><span>January</span><b>2027</b><span>Day to be announced</span></div>
@@ -306,7 +346,7 @@ footer li{margin:4px 0}
 <footer>
   <div class="wrap">
     <div><h4>Greater Naples Chamber</h4><p>2390 Tamiami Trail North, Naples, FL<br>239.262.6376</p></div>
-    <div><h4>Find your way</h4><ul><li><a href="#events">Events</a></li><li><a href="#membership">Membership</a></li><li><a href="#board">Board of Directors</a></li><li><a href="https://www.napleschamber.org/member-directory">Member directory</a></li></ul></div>
+    <div><h4>Find your way</h4><ul><li><a href="#events">Events</a></li><li><a href="#membership">Membership</a></li><li><a href="#board">Board of Directors</a></li><li><a href="#staff">Chamber staff</a></li><li><a href="https://www.napleschamber.org/member-directory">Member directory</a></li></ul></div>
     <div><h4>About this page</h4><p>An unofficial design mock-up by Munificent. Content is drawn from napleschamber.org on November 30, 2026. Every link to act (join, register, contact) goes to the official site.</p></div>
   </div>
 </footer>
